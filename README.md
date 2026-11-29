@@ -5,7 +5,7 @@ Pvt. Ltd.) projects in Delhi NCR: 12 named projects across Greater Noida
 (5), Ghaziabad (5), Noida (1) and Faridabad (1), with project detail pages,
 city landing pages, enquiry forms, a lead popup and full SEO plumbing.
 Domain: **not fixed yet** — the build uses the placeholder
-`https://example.com` (see `README-DEPLOY.md` for the one-line change).
+`https://Arihantprojectsales.com` (see `README-DEPLOY.md` for the one-line change).
 
 This is an **authorized channel partner** website — it is not the official
 Arihant Group website (arihantbuildcon.com).
