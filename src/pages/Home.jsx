@@ -64,7 +64,7 @@ export default function Home() {
         <img className="hero-bg" src={SITE.heroImage} alt="" fetchPriority="high" width="1920" height="840" />
         <div className="hero-shade" aria-hidden="true" />
         <div className="wrap hero-in">
-          <p className="eyebrow">Authorized Channel Partner · Arihant Group</p>
+          <p className="eyebrow"> Arihant Group</p>
           <h1>
             Arihant Group homes across <em>Delhi NCR</em>
           </h1>
