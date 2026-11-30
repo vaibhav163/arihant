@@ -200,9 +200,9 @@ export default function ProjectDetail() {
   name: p.name,
   description: p.metaDesc,
   url: SITE.url + "/projects/" + p.slug,
-  image: gallery.map((g) => SITE.url + g),
-  ...(p.rera ? { identifier: p.rera } : {}),
-},
+  image: gallery.map((g) =>
+  SITE.url.replace(/\/+$/, "") + "/" + g.replace(/^\/+/, "")
+),
       {
         "@type": "Residence",
         name: p.name,
