@@ -195,14 +195,14 @@ export default function ProjectDetail() {
         ],
       },
       {
-        "@type": "Product",
-        name: p.name,
-        description: p.metaDesc,
-        image: gallery.map((g) => SITE.url + g),
-        brand: { "@type": "Organization", name: "Arihant Group" },
-        category: p.type,
-        ...(p.rera ? { identifier: p.rera } : {}),
-      },
+        {
+  "@type": "RealEstateListing",
+  name: p.name,
+  description: p.metaDesc,
+  url: SITE.url + "/projects/" + p.slug,
+  image: gallery.map((g) => SITE.url + g),
+  ...(p.rera ? { identifier: p.rera } : {}),
+},
       {
         "@type": "Residence",
         name: p.name,
