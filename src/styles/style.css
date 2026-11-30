@@ -234,7 +234,7 @@
   .p-loc{ margin-top:6px; font-weight:700; color:var(--gold-bright); letter-spacing:.02em; }
 
   .anchor-nav{
-    position:sticky; top:0; z-index:50; margin-top:18px;
+    position:static; top:0; z-index:50; margin-top:18px;
     background:var(--dark); border-radius:12px; box-shadow:var(--shadow);
     display:flex; align-items:center; gap:6px; padding:8px 10px; flex-wrap:wrap;
   }
@@ -263,7 +263,9 @@
   .sec-title{ text-align:center; margin-bottom:8px; }
   .sec-title h2{ font-size:clamp(1.8rem,3.6vw,2.5rem); }
   .sec-title p{ color:var(--muted); max-width:60ch; margin:8px auto 0; }
-  .sec-anchor{ scroll-margin-top:96px; }
+  .sec-anchor{
+    margin-top:20px;
+     scroll-margin-top:96px; }
 
   .quick-facts{ display:grid; grid-template-columns:repeat(3, 1fr); gap:14px; margin-top:24px; }
   @media (max-width:640px){ .quick-facts{ grid-template-columns:1fr; } }
@@ -302,15 +304,19 @@
   .amen-card h3{ font-size:1.05rem; padding:14px 16px 4px; font-family:"Manrope",sans-serif; font-weight:800; }
   .amen-card p{ color:var(--muted); font-size:.9rem; padding:0 16px 16px; }
 
-  .plan-grid{ display:grid; grid-template-columns:repeat(auto-fill, minmax(250px, 1fr)); gap:18px; }
-  .plan-card{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:20px; box-shadow:var(--shadow); display:grid; gap:10px; text-align:center; }
+  .plan-grid{ display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(250px, 1fr)); gap:10px; }
+  .plan-card{ 
+    height:100%;
+    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:20px; box-shadow:var(--shadow); display:grid; gap:10px;
+    text-align:center; }
   .plan-card .plan-art{
     border:1.5px dashed var(--line); border-radius:10px; background:var(--surface-2);
     aspect-ratio:4/3; display:flex; align-items:center; justify-content:center; color:var(--gold);
   }
   .plan-card h3{ font-size:1.25rem; }
   .plan-card p{ color:var(--muted); font-size:.92rem; }
-
+  .plan-card img{ width:100%; height:230px; object-fit:cover; border-radius:8px; }
   .price-wrap{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); overflow:hidden; }
   table.price{ width:100%; border-collapse:collapse; }
   table.price th, table.price td{ padding:14px 18px; text-align:left; }

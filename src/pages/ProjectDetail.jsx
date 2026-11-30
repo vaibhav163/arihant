@@ -223,7 +223,7 @@ export default function ProjectDetail() {
   const title = p.metaTitle || p.name + " — " + loc + " | Arihant Group";
   const facts = [
     ...(p.config ? [[iconFor(p.config), p.config, "Configuration"]] : []),
-    ["📍", loc, "Location"],
+    ["📍", loc, "Location : "],
     [iconFor(p.type), p.type, "Project type"],
     ...(p.status ? [["🔑", p.status, "Status"]] : []),
     ...(p.rera ? [["🛡️", p.rera, "RERA number"]] : [["🛡️", p.reraNote || "Coming Soon", "RERA status"]]),
@@ -469,31 +469,31 @@ export default function ProjectDetail() {
             <h3>Quick facts</h3>
             <ul>
               <li>
-                <span>Location</span>
+                <span>Location : </span>
                 <b>{loc}</b>
               </li>
               <li>
-                <span>Type</span>
+                <span>Type : </span>
                 <b>{p.type}</b>
               </li>
               {p.config ? (
                 <li>
-                  <span>Configuration</span>
+                  <span>Configuration : </span>
                   <b>{p.config}</b>
                 </li>
               ) : null}
               {p.status ? (
                 <li>
-                  <span>Status</span>
+                  <span>Status : </span>
                   <b>{p.status}</b>
                 </li>
               ) : null}
               <li>
-                <span>RERA</span>
+                <span>RERA : </span>
                 <b>{p.rera || p.reraNote || "Coming Soon"}</b>
               </li>
               <li>
-                <span>Price</span>
+                <span>Price : </span>
                 <b>{p.startingPrice || "On Request"}</b>
               </li>
             </ul>
