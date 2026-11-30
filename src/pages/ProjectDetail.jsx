@@ -195,14 +195,15 @@ export default function ProjectDetail() {
         ],
       },
       {
-        {
   "@type": "RealEstateListing",
   name: p.name,
   description: p.metaDesc,
-  url: SITE.url + "/projects/" + p.slug,
+  url: SITE.url.replace(/\/+$/, "") + "/projects/" + p.slug,
   image: gallery.map((g) =>
-  SITE.url.replace(/\/+$/, "") + "/" + g.replace(/^\/+/, "")
-),
+    SITE.url.replace(/\/+$/, "") + "/" + g.replace(/^\/+/, "")
+  ),
+  ...(p.rera ? { identifier: p.rera } : {}),
+},
       {
         "@type": "Residence",
         name: p.name,
