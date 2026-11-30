@@ -39,8 +39,8 @@ export const PROJECTS = [
   ],
   "plans": [],
   "locationMap": "",
-  "metaTitle": "Arihant Seasons, Sector 22D, Yamuna Expressway | Arihant Group — Price on Request",
-  "metaDesc": "Arihant Seasons — Residential project by Arihant Group at Sector 22D, Yamuna Expressway, Greater Noida. 3 & 4 BHK. Price on request. RERA: UPRERAPRJ877584. Call +91 87997 56026 for details.",
+  "metaTitle": "Arihant Seasons Sector 22D | Luxury Flats on Yamuna Expressway",
+  "metaDesc": "Explore Arihant Seasons in Sector 22D, Yamuna Expressway. Discover luxury 3 & 4 BHK flats, prices and floor plans. Enquire with Arihant Project Sales. RERA: UPRERAPRJ877584. Call +91 87997 56026 for details.",
   "sourceUrl": "https://arihantbuildcon.com/project/arihant-seasons",
   "partial": false
  },
