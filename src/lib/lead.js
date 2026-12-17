@@ -1,6 +1,6 @@
 import { SITE } from "../config.js";
 import { projectBySlug, waLink } from "../data/projects.js";
-import { consent, track } from "./tracking.js";
+import { track } from "./tracking.js";
 
 // Shared lead delivery. Primary route: EmailJS REST (keys in config.js).
 // IMPORTANT: if the email send fails for any reason, the lead is NOT lost —
@@ -41,7 +41,7 @@ export async function submitLead(payload, projectSlug, toast) {
       });
       if (!res.ok) throw new Error("send failed");
       track("form_submit", { project: projectSlug, method: "emailjs" });
-      if (typeof window.fbq === "function" && consent.marketing)
+      if (typeof window.fbq === "function")
         window.fbq("track", "Lead", { content_name: projectName });
       toast("Enquiry sent — our desk will call you back shortly.", "ok");
       return true;

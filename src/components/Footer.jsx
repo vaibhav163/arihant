@@ -3,10 +3,8 @@ import { CITIES, SITE } from "../config.js";
 import { PROJECTS, waLink } from "../data/projects.js";
 import { track } from "../lib/tracking.js";
 
-export const OPEN_COOKIE_PREFS_EVENT = "arihant:open-cookie-prefs";
 
 export default function Footer() {
-  const openPrefs = () => window.dispatchEvent(new Event(OPEN_COOKIE_PREFS_EVENT));
   return (
     <>
       <footer>
@@ -52,26 +50,13 @@ export default function Footer() {
                   <Link to="/projects">All {PROJECTS.length} projects</Link>
                 </li>
                 <li>
+                  <Link to="/blogs">Blog — project guides</Link>
+                </li>
+                <li>
                   <Link to="/about">About Arihant Group</Link>
                 </li>
                 <li>
                   <Link to="/contact">Contact &amp; enquire</Link>
-                </li>
-                <li>
-                  <button
-                    type="button"
-                    onClick={openPrefs}
-                    style={{
-                      background: "none",
-                      border: "none",
-                      padding: 0,
-                      color: "var(--on-dark-muted)",
-                      font: "inherit",
-                      cursor: "pointer",
-                    }}
-                  >
-                    Cookie preferences
-                  </button>
                 </li>
                 <li>
                   <a href="/sitemap.xml">Sitemap</a> · <a href="/robots.txt">robots.txt</a>

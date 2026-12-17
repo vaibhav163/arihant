@@ -17,10 +17,8 @@ function upsertMeta(selector, attrs) {
 
 export default function Seo({ title, description, path = "", image, jsonLd }) {
   useEffect(() => {
-    const baseUrl = SITE.url.replace(/\/+$/, "");
-const cleanPath = String(path || "").replace(/^\/+|\/+$/g, "");
-const url = `${baseUrl}/${cleanPath}`;
-const img = `${baseUrl}/${String(image || SITE.ogImage).replace(/^\/+/, "")}`;
+    const url = SITE.url + "/" + (path || "");
+    const img = SITE.url + "/" + String(image || SITE.ogImage).replace(/^\//, "");
     document.title = title;
     upsertMeta('meta[name="description"]', { name: "description", content: description });
     upsertMeta('link[rel="canonical"]', { rel: "canonical", href: url });

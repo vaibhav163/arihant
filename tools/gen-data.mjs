@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const raw = JSON.parse(fs.readFileSync(path.join(ROOT, "projects-data.json"), "utf8"));
 const BASE = "https://www.arihantprojectsales.com";
-const LASTMOD = "2026-11-26";
+const LASTMOD = "2026-12-17";
 
 // Published scope: the four NCR cities where Arihant Group has projects.
 const CITIES = ["greater-noida", "ghaziabad", "noida", "faridabad"];
@@ -46,6 +46,9 @@ const urls = [
   { loc: BASE + "/", priority: "1.0" },
   { loc: BASE + "/projects", priority: "0.9" },
   ...CITIES.map((c) => ({ loc: `${BASE}/projects-in-${c}`, priority: "0.8" })),
+  { loc: BASE + "/blogs", priority: "0.6" },
+  // Blog slugs — keep in sync with src/data/blogs.js
+  { loc: BASE + "/blogs/arihant-seasons-sector-22d-yamuna-expressway", priority: "0.6" },
   { loc: BASE + "/about", priority: "0.6" },
   { loc: BASE + "/contact", priority: "0.6" },
   ...projects.map((p) => ({ loc: `${BASE}/projects/${p.slug}`, priority: "0.7" })),

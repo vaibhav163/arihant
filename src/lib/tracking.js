@@ -1,17 +1,7 @@
-// Consent + conversion tracking — ported from the static site's js/site.js.
-// No cookies are written and no tracker loads until the visitor consents.
-// Set SITE.gaId / SITE.metaPixelId in src/config.js to activate.
+// Conversion tracking — ported from the static site's js/site.js.
+// Set SITE.gaId / SITE.metaPixelId in src/config.js to activate;
+// trackers load on page load when an ID is set (IDs are empty by default).
 import { SITE } from "../config.js";
-
-export const consent = { essential: true, analytics: false, marketing: false, decided: false };
-const listeners = new Set();
-export function onConsentChange(fn) {
-  listeners.add(fn);
-  return () => listeners.delete(fn);
-}
-function notify() {
-  listeners.forEach((fn) => fn({ ...consent }));
-}
 
 let gaLoaded = false;
 let pixelLoaded = false;
@@ -20,8 +10,8 @@ export function track(event, params) {
   const payload = { event, page: window.location.pathname, ...(params || {}) };
   window.dataLayer = window.dataLayer || [];
   window.dataLayer.push(payload);
-  if (consent.analytics && typeof window.gtag === "function") window.gtag("event", event, params || {});
-  if (consent.marketing && typeof window.fbq === "function") window.fbq("trackCustom", event, params || {});
+  if (typeof window.gtag === "function") window.gtag("event", event, params || {});
+  if (typeof window.fbq === "function") window.fbq("trackCustom", event, params || {});
 }
 
 export function loadAnalytics() {
@@ -46,7 +36,7 @@ export function loadAnalytics() {
 export function loadPixel() {
   if (pixelLoaded || !SITE.metaPixelId) return;
   pixelLoaded = true;
-  /* Meta Pixel base code (loads only after marketing consent) */
+  /* Meta Pixel base code */
   const f = window;
   const b = document;
   const e = "script";
@@ -68,14 +58,8 @@ export function loadPixel() {
   window.fbq("track", "PageView");
 }
 
-export function applyConsent() {
-  if (consent.analytics) loadAnalytics();
-  if (consent.marketing) loadPixel();
-}
-
-export function decideConsent(next) {
-  Object.assign(consent, next, { decided: true });
-  applyConsent();
-  track("cookie_consent", { analytics: consent.analytics, marketing: consent.marketing });
-  notify();
+// Load any configured trackers (no-op while the IDs in config.js are empty).
+export function initTracking() {
+  loadAnalytics();
+  loadPixel();
 }

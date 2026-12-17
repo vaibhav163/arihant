@@ -45,6 +45,9 @@ export default function Header() {
           <NavLink to="/projects-in-faridabad" onClick={close}>
             Faridabad
           </NavLink>
+          <NavLink to="/blogs" onClick={close}>
+            Blogs
+          </NavLink>
           <NavLink to="/about" onClick={close}>
             About
           </NavLink>

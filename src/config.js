@@ -1,10 +1,9 @@
 // SITE config — the ONLY file you need to edit for contact details,
 // form keys and tracking IDs. Everything else reads from here.
 export const SITE = {
-  // PLACEHOLDER DOMAIN — the real domain is not fixed yet. Change this one
-  // line (and rebuild / re-run tools/gen-data.mjs for sitemap + canonicals)
-  // when the domain is decided.
-  url: "https://www.arihantprojectsales.com/",
+  // Live domain (confirmed by owner 2026-12-17). Re-run tools/gen-data.mjs
+  // after any domain change so sitemap + canonicals stay in sync.
+  url: "https://www.arihantprojectsales.com",
   name: "Arihant Group — Authorized Channel Partner",
   builder: "Arihant Group",
   phoneDisplay: "+91 87997 56026",
@@ -18,8 +17,8 @@ export const SITE = {
     templateId: "template_bdjcyq6",
   },
   formEndpoint: "",
-  // Conversion tracking — paste your real IDs to activate (trackers only
-  // load after the visitor consents; events always queue to dataLayer).
+  // Conversion tracking — paste your real IDs to activate (trackers load
+  // on page load; events always queue to dataLayer).
   gaId: "", // e.g. "G-XXXXXXXXXX"
   googleAdsId: "", // e.g. "AW-XXXXXXXXX"
   metaPixelId: "", // e.g. "000000000000000"

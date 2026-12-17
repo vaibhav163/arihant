@@ -14,14 +14,14 @@ output directory `dist`.
 ## ⚠️ BEFORE GOING LIVE — set the real domain (one-line change)
 
 The domain for this site is **not fixed yet**, so the build uses the
-placeholder `https://Arihantprojectsales.com`. When the domain is decided:
+placeholder `https://www.arihantprojectsales.com`. When the domain is decided:
 
-1. In `src/config.js`, change `SITE.url` from `"https://Arihantprojectsales.com"` to the
+1. In `src/config.js`, change `SITE.url` from `"https://www.arihantprojectsales.com"` to the
    real domain (one line — canonicals, Open Graph and schema read from here).
 2. In `tools/gen-data.mjs`, change `BASE` the same way, then run
    `node tools/gen-data.mjs` (regenerates the sitemap, robots.txt and the
    homepage project list with the real domain).
-3. In `index.html`, replace the remaining `https://Arihantprojectsales.com` occurrences
+3. In `index.html`, replace the remaining `https://www.arihantprojectsales.com` occurrences
    (canonical, OG tags and the JSON-LD block).
 4. Rebuild: `npm run build`, and deploy the new `dist/`.
 
@@ -34,5 +34,5 @@ placeholder `https://Arihantprojectsales.com`. When the domain is decided:
 - The lead popup appears ~6 seconds after landing, once per session, on the
   home, project and city pages.
 - Analytics: paste GA / Google Ads / Meta Pixel IDs into `src/config.js`
-  (`gaId`, `googleAdsId`, `metaPixelId`) and rebuild — trackers load only
-  after cookie consent.
+  (`gaId`, `googleAdsId`, `metaPixelId`) and rebuild — trackers then load
+  on page load.

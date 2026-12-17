@@ -1,6 +1,5 @@
 import { useEffect } from "react";
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router-dom";
-import CookieConsent from "./components/CookieConsent.jsx";
 import LeadPopup from "./components/LeadPopup.jsx";
 import Footer from "./components/Footer.jsx";
 import Header from "./components/Header.jsx";
@@ -8,7 +7,9 @@ import { ToastProvider } from "./components/Toast.jsx";
 import { CITIES } from "./config.js";
 import { projectBySlug } from "./data/projects.js";
 import { startPhotoSafety } from "./lib/photoSafety.js";
+import { initTracking } from "./lib/tracking.js";
 import About from "./pages/About.jsx";
+import { BlogPost, Blogs } from "./pages/Blogs.jsx";
 import CityPage from "./pages/CityPage.jsx";
 import Contact from "./pages/Contact.jsx";
 import Home from "./pages/Home.jsx";
@@ -49,7 +50,10 @@ function LegacyRedirects() {
 }
 
 export default function App() {
-  useEffect(() => startPhotoSafety(), []);
+  useEffect(() => {
+    initTracking();
+    return startPhotoSafety();
+  }, []);
   return (
     <BrowserRouter>
       <ToastProvider>
@@ -71,6 +75,8 @@ export default function App() {
                 element={<CityPage citySlug={c.slug} />}
               />
             ))}
+            <Route path="/blogs" element={<Blogs />} />
+            <Route path="/blogs/:slug" element={<BlogPost />} />
             <Route path="/about" element={<About />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/404" element={<NotFound />} />
@@ -78,7 +84,6 @@ export default function App() {
           </Routes>
         </main>
         <Footer />
-        <CookieConsent />
         <LeadPopup />
       </ToastProvider>
     </BrowserRouter>
