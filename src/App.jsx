@@ -51,18 +51,15 @@ function LegacyRedirects() {
 }
 
 function Chrome({ children }) {
-  const { pathname } = useLocation();
-  // Maroon/cream header/footer are site-wide in this preview. LeadPopup
-  // stays OFF on every page with an on-page enquiry form (home, projects,
-  // project detail, city, blogs list, about, contact); it remains only on
-  // blog posts, which carry a CTA band instead of a form.
-  const isBlogPost = /^\/blogs\/[a-z0-9-]+$/.test(pathname);
+  // Maroon/cream header/footer site-wide. LeadPopup ON on every page
+  // (user order 19 Dec 2026) — home, projects, project detail, city,
+  // blogs, about, contact; once per session, ~5s after landing.
   return (
     <>
       <HomeHeader />
       {children}
       <HomeFooter />
-      {isBlogPost && <LeadPopup />}
+      <LeadPopup />
     </>
   );
 }

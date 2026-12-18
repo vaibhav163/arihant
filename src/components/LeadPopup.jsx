@@ -6,20 +6,25 @@ import { PROJECTS, projectBySlug } from "../data/projects.js";
 import { submitLead, validName, validPhone } from "../lib/lead.js";
 import { useToast } from "./Toast.jsx";
 
-// Lead-capture popup — appears once per session, ~6 seconds after landing
-// on the home page, a project page or a city page. Submits through the
-// same lead pipeline as every other form on the site (EmailJS first,
-// WhatsApp fallback), preselecting the project on project pages.
-// Design v2 (2026-11-30, per user's reference): project photo header,
-// project name as the heading, two-column fields (name / mobile with
-// +91 chip, email / message), pre-ticked consent line, rust Submit.
+// Minimalist lead popup (user order 19 Dec 2026) — photo on top, short
+// heading, Name + Mobile only, small consent, one maroon CTA, close
+// button, small call/WhatsApp links. Appears once per session, ~5
+// seconds after landing on any page (home, projects, project detail,
+// city, blogs, about, contact). Project is preselected silently from
+// the page (project/blog pages); elsewhere it is a general enquiry.
+// Submits through the same lead pipeline as every other form
+// (EmailJS first, WhatsApp fallback).
 const SEEN_KEY = "leadpop-seen";
 
 function eligible(pathname) {
   if (pathname === "/") return true;
+  if (pathname === "/projects") return true;
   if (/^\/projects\/[a-z0-9-]+$/.test(pathname)) return true;
   if (/^\/projects-in-[a-z-]+$/.test(pathname)) return true;
+  if (pathname === "/blogs") return true;
   if (/^\/blogs\/[a-z0-9-]+$/.test(pathname)) return true;
+  if (pathname === "/about") return true;
+  if (pathname === "/contact") return true;
   return false;
 }
 
@@ -29,10 +34,7 @@ export default function LeadPopup() {
   const [open, setOpen] = useState(false);
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
-  const [email, setEmail] = useState("");
-  const [message, setMessage] = useState("");
   const [consent, setConsent] = useState(true);
-  const [project, setProject] = useState("");
   const [errors, setErrors] = useState({});
   const [sending, setSending] = useState(false);
 
@@ -44,9 +46,11 @@ export default function LeadPopup() {
     : blogProject
       ? projectBySlug(blogProject)
       : null;
-  const sel = projectBySlug(project);
-  const heroImg = (sel && sel.hero) || (PROJECTS[0] && PROJECTS[0].hero) || "";
-  const heading = sel ? sel.name : "Arihant Group Projects";
+  const heroImg = (urlProject && urlProject.hero) || (PROJECTS[0] && PROJECTS[0].hero) || "";
+  const heading = urlProject ? urlProject.name : "Arihant Group Projects";
+  const sub = urlProject
+    ? urlProject.location + " · Price on Request"
+    : "Get price details & book a site visit.";
 
   useEffect(() => {
     if (!eligible(pathname)) return;
@@ -56,14 +60,12 @@ export default function LeadPopup() {
     } catch (e) {}
     if (seen) return;
     const t = setTimeout(() => {
-      setProject(urlProject ? urlProject.slug : (PROJECTS[0] && PROJECTS[0].slug) || "general");
       setOpen(true);
       try {
         sessionStorage.setItem(SEEN_KEY, "1");
       } catch (e) {}
-    }, 6000);
+    }, 5000);
     return () => clearTimeout(t);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pathname]);
 
   useEffect(() => {
@@ -73,7 +75,7 @@ export default function LeadPopup() {
     };
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
-  }, [open ]);
+  }, [open]);
 
   if (!open) return null;
 
@@ -82,14 +84,13 @@ export default function LeadPopup() {
     const errs = {};
     if (!validName(name)) errs.name = "Please enter your name.";
     if (!validPhone(phone)) errs.phone = "Enter a valid 10-digit mobile number.";
-    if (email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) errs.email = "Enter a valid email address.";
     if (!consent) errs.consent = "Please tick the consent box so we can contact you.";
     setErrors(errs);
     if (Object.keys(errs).length) {
       toast("Please fix the highlighted fields and try again.", "err");
       return;
     }
-    const projectName = (projectBySlug(project) || {}).name || "General enquiry";
+    const projectName = urlProject ? urlProject.name : "General enquiry";
     const source =
       pathname === "/"
         ? "homepage popup"
@@ -97,28 +98,25 @@ export default function LeadPopup() {
           ? "blog popup (" + pathname + ")"
           : urlProject
             ? "project page popup (" + urlProject.name + ")"
-            : "city page popup";
-    const bits = ["Enquiry via " + source + "."];
-    if (message.trim()) bits.push(message.trim());
-    if (email.trim()) bits.push("Email: " + email.trim());
-    bits.push("Consent: Yes — call/SMS/email/WhatsApp.");
+            : pathname.replace(/^\//, "") + " page popup";
     const payload = {
       name: name.trim(),
       phone: phone.trim(),
       project: projectName,
-      message: bits.join(" "),
+      message:
+        "Enquiry via " + source + ". Consent: Yes — call/SMS/email/WhatsApp.",
       _subject: "New enquiry (popup) — " + projectName,
       _template: "table",
     };
     setSending(true);
-    const sent = await submitLead(payload, project, toast);
+    const sent = await submitLead(payload, urlProject ? urlProject.slug : "general", toast);
     setSending(false);
     if (sent) setOpen(false);
   }
 
   return (
     <div className="leadpop-overlay" onClick={() => setOpen(false)} role="presentation">
-      <div className="leadpop-wrap leadpop-v2">
+      <div className="leadpop-wrap leadpop-v2 leadpop-min">
         <button type="button" className="leadpop-close" aria-label="Close popup" onClick={() => setOpen(false)}>
           ×
         </button>
@@ -137,91 +135,48 @@ export default function LeadPopup() {
           onClick={(e) => e.stopPropagation()}
         >
           <h2 className="serif">{heading}</h2>
-          <p className="leadpop-sub">Find your dream home today with our expert assistance.</p>
+          <p className="leadpop-sub">{sub}</p>
           <label>
-            Project of Interest
-            <select name="project" value={project} onChange={(e) => setProject(e.target.value)}>
-              {PROJECTS.map((p) => (
-                <option key={p.slug} value={p.slug}>
-                  {p.name} — {p.location}
-                </option>
-              ))}
-              <option value="general">General enquiry — help me choose</option>
-            </select>
-          </label>
-          <div className="leadpop-grid">
-            <label>
-              Your Name
-              <input
-                type="text"
-                name="name"
-                autoComplete="name"
-                placeholder="Your name"
-                value={name}
-                aria-invalid={String(!!errors.name)}
-                onChange={(e) => setName(e.target.value)}
-              />
-              {errors.name && (
-                <span className="field-err" data-err="name">
-                  {errors.name}
-                </span>
-              )}
-            </label>
-            <label>
-              Your Mobile Number
-              <span className="leadpop-phone">
-                <span className="leadpop-cc">+91</span>
-                <input
-                  type="tel"
-                  name="phone"
-                  autoComplete="tel"
-                  inputMode="tel"
-                  placeholder="10-digit mobile number"
-                  value={phone}
-                  aria-invalid={String(!!errors.phone)}
-                  onChange={(e) => setPhone(e.target.value)}
-                />
+            Your Name
+            <input
+              type="text"
+              name="name"
+              autoComplete="name"
+              placeholder="Your name"
+              value={name}
+              aria-invalid={String(!!errors.name)}
+              onChange={(e) => setName(e.target.value)}
+            />
+            {errors.name && (
+              <span className="field-err" data-err="name">
+                {errors.name}
               </span>
-              {errors.phone && (
-                <span className="field-err" data-err="phone">
-                  {errors.phone}
-                </span>
-              )}
-            </label>
-            <label>
-              Your Email Address
+            )}
+          </label>
+          <label>
+            Mobile Number
+            <span className="leadpop-phone">
+              <span className="leadpop-cc">+91</span>
               <input
-                type="email"
-                name="email"
-                autoComplete="email"
-                placeholder="you@email.com"
-                value={email}
-                aria-invalid={String(!!errors.email)}
-                onChange={(e) => setEmail(e.target.value)}
+                type="tel"
+                name="phone"
+                autoComplete="tel"
+                inputMode="tel"
+                placeholder="10-digit mobile number"
+                value={phone}
+                aria-invalid={String(!!errors.phone)}
+                onChange={(e) => setPhone(e.target.value)}
               />
-              {errors.email && (
-                <span className="field-err" data-err="email">
-                  {errors.email}
-                </span>
-              )}
-            </label>
-            <label>
-              Message
-              <input
-                type="text"
-                name="message"
-                placeholder="I am interested in…"
-                value={message}
-                onChange={(e) => setMessage(e.target.value)}
-              />
-            </label>
-          </div>
+            </span>
+            {errors.phone && (
+              <span className="field-err" data-err="phone">
+                {errors.phone}
+              </span>
+            )}
+          </label>
           <label className="leadpop-consent">
             <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} />
-            <span>
-              I authorize company representatives to Call, SMS, Email or WhatsApp me about its products and offers.
-              This consent overrides any registration for DNC/NDNC.
-            </span>
+            <span>I agree to be contacted on call / WhatsApp about this enquiry.</span>
           </label>
           {errors.consent && (
             <span className="field-err" data-err="consent">
@@ -229,14 +184,21 @@ export default function LeadPopup() {
             </span>
           )}
           <button className="leadpop-submit" type="submit" disabled={sending}>
-            {sending ? "Sending…" : "Submit"}
+            {sending ? "Sending…" : "Request a Call Back"}
           </button>
-          <p className="fineprint">
-            Prefer talking? Call{" "}
+          <p className="fineprint leadpop-links">
             <a href={"tel:+" + SITE.phoneIntl} data-track="call_click">
-              {SITE.phoneDisplay}
+              Call {SITE.phoneDisplay}
             </a>
-            . No spam, ever.
+            <span aria-hidden="true"> · </span>
+            <a
+              href={"https://wa.me/" + SITE.whatsapp}
+              target="_blank"
+              rel="noreferrer"
+              data-track="whatsapp_click"
+            >
+              WhatsApp
+            </a>
           </p>
         </form>
       </div>
