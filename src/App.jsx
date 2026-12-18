@@ -3,6 +3,7 @@ import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-route
 import LeadPopup from "./components/LeadPopup.jsx";
 import Footer from "./components/Footer.jsx";
 import Header from "./components/Header.jsx";
+import { HomeFooter, HomeHeader } from "./components/HomeChrome.jsx";
 import { ToastProvider } from "./components/Toast.jsx";
 import { CITIES } from "./config.js";
 import { projectBySlug } from "./data/projects.js";
@@ -49,6 +50,20 @@ function LegacyRedirects() {
   return null;
 }
 
+function Chrome({ children }) {
+  const { pathname } = useLocation();
+  const isHome = pathname === "/";
+  return (
+    <>
+      {isHome ? <HomeHeader /> : <Header />}
+      {children}
+      {isHome ? <HomeFooter /> : <Footer />}
+      {/* Lead popup stays OFF on the new homepage (enquiry form is on-page). */}
+      {!isHome && <LeadPopup />}
+    </>
+  );
+}
+
 export default function App() {
   useEffect(() => {
     initTracking();
@@ -60,7 +75,7 @@ export default function App() {
         <a className="skip" href="#main">
           Skip to content
         </a>
-        <Header />
+        <Chrome>
         <LegacyRedirects />
         <ScrollToTop />
         <main id="main">
@@ -83,8 +98,7 @@ export default function App() {
             <Route path="*" element={<NotFound />} />
           </Routes>
         </main>
-        <Footer />
-        <LeadPopup />
+        </Chrome>
       </ToastProvider>
     </BrowserRouter>
   );

@@ -16,6 +16,7 @@ export default function Projects() {
   const city = params.get("city") || "";
   const type = params.get("type") || "";
   const status = params.get("status") || "";
+  const config = params.get("config") || "";
 
   useEffect(() => {
     track("page_view", { view: "projects" });
@@ -35,13 +36,14 @@ export default function Projects() {
       if (city && p.city !== city) return false;
       if (type && p.type !== type) return false;
       if (status && p.status !== status) return false;
+      if (config && !p.config.includes(config)) return false;
       if (q) {
         const hay = (p.name + " " + p.location + " " + p.cityName + " " + p.config + " " + p.type).toLowerCase();
         if (!hay.includes(q.toLowerCase())) return false;
       }
       return true;
     });
-  }, [q, city, type, status]);
+  }, [q, city, type, status, config]);
 
   const jsonLd = {
     "@context": "https://schema.org",
