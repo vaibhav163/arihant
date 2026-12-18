@@ -7,13 +7,15 @@ import { submitLead, validName, validPhone } from "../lib/lead.js";
 import { useToast } from "./Toast.jsx";
 
 // Minimalist lead popup (user order 19 Dec 2026) — photo on top, short
-// heading, Name + Mobile only, small consent, one maroon CTA, close
-// button, small call/WhatsApp links. Appears once per session, ~5
-// seconds after landing on any page (home, projects, project detail,
-// city, blogs, about, contact). Project is preselected silently from
-// the page (project/blog pages); elsewhere it is a general enquiry.
-// Submits through the same lead pipeline as every other form
-// (EmailJS first, WhatsApp fallback).
+// heading, Project + Name + Mobile only, small consent, one maroon
+// CTA, close button, small call/WhatsApp links. Appears once per
+// session, ~5 seconds after landing on any page (home, projects,
+// project detail, city, blogs, about, contact). The project dropdown
+// is preselected with the page's project on project/blog pages and
+// defaults to General Enquiry elsewhere; the selected project name is
+// always submitted with the enquiry. Photo/heading follow the
+// selection. Submits through the same lead pipeline as every other
+// form (EmailJS first, WhatsApp fallback).
 const SEEN_KEY = "leadpop-seen";
 
 function eligible(pathname) {
@@ -34,6 +36,7 @@ export default function LeadPopup() {
   const [open, setOpen] = useState(false);
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
+  const [project, setProject] = useState("");
   const [consent, setConsent] = useState(true);
   const [errors, setErrors] = useState({});
   const [sending, setSending] = useState(false);
@@ -46,10 +49,11 @@ export default function LeadPopup() {
     : blogProject
       ? projectBySlug(blogProject)
       : null;
-  const heroImg = (urlProject && urlProject.hero) || (PROJECTS[0] && PROJECTS[0].hero) || "";
-  const heading = urlProject ? urlProject.name : "Arihant Group Projects";
-  const sub = urlProject
-    ? urlProject.location + " · Price on Request"
+  const selProject = projectBySlug(project) || urlProject;
+  const heroImg = (selProject && selProject.hero) || (PROJECTS[0] && PROJECTS[0].hero) || "";
+  const heading = selProject ? selProject.name : "Arihant Group Projects";
+  const sub = selProject
+    ? selProject.location + " · Price on Request"
     : "Get price details & book a site visit.";
 
   useEffect(() => {
@@ -60,6 +64,7 @@ export default function LeadPopup() {
     } catch (e) {}
     if (seen) return;
     const t = setTimeout(() => {
+      setProject(urlProject ? urlProject.slug : "general");
       setOpen(true);
       try {
         sessionStorage.setItem(SEEN_KEY, "1");
@@ -90,26 +95,28 @@ export default function LeadPopup() {
       toast("Please fix the highlighted fields and try again.", "err");
       return;
     }
-    const projectName = urlProject ? urlProject.name : "General enquiry";
+    const chosen = projectBySlug(project);
+    const projectName = chosen ? chosen.name : "General enquiry";
     const source =
       pathname === "/"
         ? "homepage popup"
         : blogMatch
           ? "blog popup (" + pathname + ")"
-          : urlProject
-            ? "project page popup (" + urlProject.name + ")"
+          : slugMatch
+            ? "project page popup (" + pathname + ")"
             : pathname.replace(/^\//, "") + " page popup";
     const payload = {
       name: name.trim(),
       phone: phone.trim(),
       project: projectName,
       message:
-        "Enquiry via " + source + ". Consent: Yes — call/SMS/email/WhatsApp.",
+        "Project: " + projectName + ". Enquiry via " + source +
+        ". Consent: Yes — call/SMS/email/WhatsApp.",
       _subject: "New enquiry (popup) — " + projectName,
       _template: "table",
     };
     setSending(true);
-    const sent = await submitLead(payload, urlProject ? urlProject.slug : "general", toast);
+    const sent = await submitLead(payload, chosen ? chosen.slug : "general", toast);
     setSending(false);
     if (sent) setOpen(false);
   }
@@ -136,6 +143,17 @@ export default function LeadPopup() {
         >
           <h2 className="serif">{heading}</h2>
           <p className="leadpop-sub">{sub}</p>
+          <label>
+            Project of Interest
+            <select name="project" value={project} onChange={(e) => setProject(e.target.value)}>
+              {PROJECTS.map((p) => (
+                <option key={p.slug} value={p.slug}>
+                  {p.name} — {p.location}
+                </option>
+              ))}
+              <option value="general">General Enquiry — help me choose</option>
+            </select>
+          </label>
           <label>
             Your Name
             <input

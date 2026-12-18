@@ -139,8 +139,8 @@
 .leadpop-min form.enquiry.leadpop-form h2{ font-family:"Fraunces",Georgia,serif; color:#7d1226; font-size:1.45rem; line-height:1.15; text-align:center; margin:0; }
 .leadpop-min .leadpop-sub{ color:#6d5f5c; text-align:center; margin:-6px 0 2px; font-size:.92rem; }
 .leadpop-min form.enquiry.leadpop-form label{ display:grid; gap:6px; font-size:.85rem; font-weight:700; color:#4a3a3c; }
-.leadpop-min form.enquiry.leadpop-form input{ border:1px solid #ecdcc8; border-radius:10px; background:#fff; color:#241d1e; padding:11px 12px; font-size:1rem; width:100%; box-sizing:border-box; }
-.leadpop-min form.enquiry.leadpop-form input:focus{ border-color:#c49a3f; outline:none; }
+.leadpop-min form.enquiry.leadpop-form input,.leadpop-min form.enquiry.leadpop-form select{ border:1px solid #ecdcc8; border-radius:10px; background:#fff; color:#241d1e; padding:11px 12px; font-size:1rem; width:100%; box-sizing:border-box; }
+.leadpop-min form.enquiry.leadpop-form input:focus,.leadpop-min form.enquiry.leadpop-form select:focus{ border-color:#c49a3f; outline:none; }
 .leadpop-min .leadpop-phone{ display:flex; align-items:stretch; gap:8px; border-bottom:0; }
 .leadpop-min .leadpop-phone input{ flex:1; min-width:0; }
 .leadpop-min .leadpop-cc{ background:#faf1e2; color:#7d1226; font-weight:800; border:1px solid #ecdcc8; border-radius:10px; display:flex; align-items:center; padding:0 12px; }
