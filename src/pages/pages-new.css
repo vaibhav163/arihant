@@ -299,3 +299,39 @@
 @media (max-width:1024px){ .ahp-loc-band .ah-grid3{ grid-template-columns:repeat(2,minmax(0,1fr)) !important; } }
 @media (max-width:600px){ .ahp-loc-band .ah-grid3{ grid-template-columns:minmax(0,1fr) !important; } }
 .ahp-gallery-main figcaption{ position:static; background:none; text-align:left; }
+
+/* Mobile fit fix (19 Dec 2026 preview): smaller page-hero/section text
+   on phones, matching home-new.css. Desktop untouched. */
+@media (max-width:600px){
+  .ahp-crumbs{ font-size:.85rem; padding-top:14px; }
+  .ahp-hero-in{ padding-block:28px 36px; gap:24px; }
+  .ahp-hero-text h1{ font-size:1.95rem; line-height:1.14; }
+  .ahp-hero-img img,.ahp-detail-hero .ahp-hero-img img{ height:240px; }
+  .ahp-hero-stats{ margin-top:22px; }
+  .ahp-hero-stats b{ font-size:1.05rem; }
+  .ahp-hero-stats span{ font-size:.88rem; }
+  .ahp-hero-ctas{ gap:10px; margin-top:22px; }
+  .ahp-anchor-nav{ top:49px; }
+  .ahp-anchor-in a{ padding:7px 10px; font-size:.92rem; }
+  .ahp-stat{ padding:18px 10px; }
+  .ahp-stat b{ font-size:1.15rem; }
+  .ahp-stat span{ font-size:.85rem; }
+  .ahp-glance-item{ padding:16px; }
+  .ahp-glance-item b{ font-size:1rem; }
+  .ahp-prose p{ font-size:1rem; }
+  .ahp-highlights li{ padding:14px 16px; }
+  .ahp-article h1{ font-size:1.8rem; }
+  .ahp-article h2{ font-size:1.4rem; margin-top:30px; }
+  .ahp-article h3{ font-size:1.18rem; }
+  .ahp-article p,.ahp-article li{ font-size:1rem; }
+  .ahp-blog-card-body h2,.ahp-blog-card-body h3{ font-size:1.4rem; }
+  .ahp-city-row h3{ font-size:1.35rem; }
+  .ahp-contact-card2 h3{ font-size:1.25rem; }
+  .ahp-contact-card2 .ahp-big{ font-size:1.12rem; }
+  .ahp-value-card{ padding:24px 20px; }
+  .ahp-value-card h3{ font-size:1.28rem; }
+  .ahp-cta-band h2{ font-size:1.45rem; }
+  .ahp-still-card h3{ font-size:1.35rem; }
+  .ahp-request-panel{ padding:26px 20px; }
+  .ahp-request-panel h3{ font-size:1.3rem; }
+}

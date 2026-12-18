@@ -265,3 +265,69 @@
   .ah-foot-grid{ grid-template-columns:minmax(0,1fr); }
   .ah-about-points li{ padding-right:16px; margin-right:16px; margin-bottom:14px; }
 }
+
+/* Mobile fit fix (19 Dec 2026 preview): compact header so the call pill
+   never overlaps the logo text; smaller hero/section text on phones.
+   Desktop (>600px) untouched. */
+@media (max-width:600px){
+  .ah-head-in{ gap:8px; padding-block:8px; }
+  .ah-brand{ gap:7px; flex:0 1 auto; }
+  .ah-brand img{ height:32px; max-width:34px; }
+  .ah-brand-text{ padding-left:8px; }
+  .ah-brand-text b{ font-size:1.05rem; white-space:nowrap; }
+  .ah-brand-text small{ font-size:.72rem; white-space:nowrap; }
+  .ah-head-call{ padding:8px 10px; font-size:.76rem; letter-spacing:-.01em; flex:0 0 auto; }
+  .ah-burger{ padding:5px 9px; font-size:1.05rem; flex:0 0 auto; }
+  .ah-hero-in{ padding-block:30px 36px; gap:26px; }
+  .ah-hero-eyebrow{ font-size:.68rem; letter-spacing:.16em; margin-bottom:12px; }
+  .ah-hero h1{ font-size:2.05rem; line-height:1.12; }
+  .ah-lede{ font-size:1rem; margin-top:14px; }
+  .ah-hero-points{ margin-top:22px; }
+  .ah-hero-points li{ padding-right:12px; margin-right:12px; margin-bottom:10px; }
+  .ah-hero-points b{ font-size:.95rem; }
+  .ah-hero-points span{ font-size:.85rem; }
+  .ah-cta-row{ gap:10px; margin-top:22px; }
+  .ah-btn{ padding:11px 16px; font-size:.92rem; }
+  .ah-btn.lg{ padding:12px 18px; font-size:.95rem; }
+  .ah-hero-img img,.ah-featured-img img,.ah-about-img img{ height:260px; }
+  .ah-section{ padding:44px 0; }
+  .ah-eyebrow{ font-size:.7rem; letter-spacing:.16em; gap:10px; margin-bottom:10px; }
+  .ah-eyebrow span{ width:28px; }
+  .ah-h2{ font-size:1.65rem; }
+  .ah-sub{ font-size:1rem; margin-top:12px; }
+  .ah-grid3,.ah-grid4,.ah-grid2{ margin-top:32px; gap:18px; }
+  .ah-tab{ font-size:.95rem; padding:11px 18px; }
+  .ah-search-points{ margin-top:30px; }
+  .ah-search-points li{ padding:0 14px; }
+  .ah-search-points b{ font-size:.98rem; }
+  .ah-search-points span{ font-size:.88rem; }
+  .ah-featured-loc{ font-size:1.2rem; }
+  .ah-ribbon{ font-size:1rem; padding:8px 26px 8px 16px; }
+  .ah-featured-config{ font-size:1.3rem; margin-top:18px; }
+  .ah-card-body h3{ font-size:1.25rem; }
+  .ah-bhk-card img{ height:210px; }
+  .ah-bhk-body{ padding:20px; }
+  .ah-bhk-body h3{ font-size:1.4rem; }
+  .ah-loc-card h3{ font-size:1.3rem; }
+  .ah-split-card h3{ font-size:1.35rem; }
+  .ah-cta-band h3{ font-size:1.3rem; }
+  .ah-about p{ font-size:1rem; }
+  .ah-why-grid p{ font-size:1rem; }
+  .ah-faq-h{ font-size:1.55rem; }
+  .ah-faq button{ font-size:.95rem; padding:15px 16px; }
+  .ah-form h3{ font-size:1.6rem; }
+  .ah-contact-card b{ font-size:1.05rem; }
+  .ah-foot{ padding:48px 0 28px; }
+  .ah-foot-brand b{ font-size:1.3rem; }
+  .action-bar{ gap:8px; padding:8px 10px calc(8px + env(safe-area-inset-bottom)); }
+  .action-bar a{ padding:10px 6px; font-size:.88rem; white-space:nowrap; }
+}
+@media (max-width:380px){
+  .ah-wrap{ padding-inline:12px; }
+  .ah-brand img{ height:28px; max-width:30px; }
+  .ah-brand-text b{ font-size:.98rem; }
+  .ah-brand-text small{ font-size:.68rem; }
+  .ah-head-call{ padding:7px 8px; font-size:.72rem; }
+  .ah-hero h1{ font-size:1.9rem; }
+  .ah-h2{ font-size:1.55rem; }
+}
