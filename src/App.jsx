@@ -1,8 +1,6 @@
 import { useEffect } from "react";
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router-dom";
 import LeadPopup from "./components/LeadPopup.jsx";
-import Footer from "./components/Footer.jsx";
-import Header from "./components/Header.jsx";
 import { HomeFooter, HomeHeader } from "./components/HomeChrome.jsx";
 import { ToastProvider } from "./components/Toast.jsx";
 import { CITIES } from "./config.js";
@@ -17,6 +15,8 @@ import Home from "./pages/Home.jsx";
 import NotFound from "./pages/NotFound.jsx";
 import ProjectDetail from "./pages/ProjectDetail.jsx";
 import Projects from "./pages/Projects.jsx";
+import "./pages/home-new.css";
+import "./pages/pages-new.css";
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -52,14 +52,17 @@ function LegacyRedirects() {
 
 function Chrome({ children }) {
   const { pathname } = useLocation();
-  const isHome = pathname === "/";
+  // Maroon/cream header/footer are site-wide in this preview. LeadPopup
+  // stays OFF on every page with an on-page enquiry form (home, projects,
+  // project detail, city, blogs list, about, contact); it remains only on
+  // blog posts, which carry a CTA band instead of a form.
+  const isBlogPost = /^\/blogs\/[a-z0-9-]+$/.test(pathname);
   return (
     <>
-      {isHome ? <HomeHeader /> : <Header />}
+      <HomeHeader />
       {children}
-      {isHome ? <HomeFooter /> : <Footer />}
-      {/* Lead popup stays OFF on the new homepage (enquiry form is on-page). */}
-      {!isHome && <LeadPopup />}
+      <HomeFooter />
+      {isBlogPost && <LeadPopup />}
     </>
   );
 }

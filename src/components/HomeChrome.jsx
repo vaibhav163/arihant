@@ -1,11 +1,11 @@
 import { useState } from "react";
-import { Link, NavLink } from "react-router-dom";
+import { Link, NavLink, useLocation } from "react-router-dom";
 import { CITIES, SITE } from "../config.js";
-import { PROJECTS, projectsByCity, waLink } from "../data/projects.js";
+import { PROJECTS, projectBySlug, projectsByCity, waLink } from "../data/projects.js";
 import { track } from "../lib/tracking.js";
 
-// New-design header/footer — homepage only (preview). Other pages keep
-// the existing Header/Footer. No unverified email/social/privacy links.
+// New-design header/footer — site-wide in the all-pages preview.
+// No unverified email/social/privacy links.
 const PROJECT_LINKS = [
   ["All Projects", "/projects"],
   ["Residential Projects", "/projects?type=Residential"],
@@ -124,6 +124,18 @@ export function HomeHeader() {
 }
 
 export function HomeFooter() {
+  const { pathname } = useLocation();
+  // Pages without an on-page form (blog post, 404) send Enquire to /contact
+  // instead of a dead #enquire anchor.
+  const hasForm =
+    pathname === "/" ||
+    pathname === "/projects" ||
+    pathname === "/blogs" ||
+    pathname === "/about" ||
+    pathname === "/contact" ||
+    (pathname.startsWith("/projects/") && !!projectBySlug(pathname.slice(10))) ||
+    CITIES.some((c) => pathname === "/projects-in-" + c.slug);
+  const enquireHref = hasForm ? "#enquire" : "/contact";
   return (
     <>
       <footer className="ah-foot">
@@ -194,7 +206,7 @@ export function HomeFooter() {
                 </li>
                 <li>Delhi NCR, India</li>
               </ul>
-              <a className="ah-btn gold" href="#enquire">
+              <a className="ah-btn gold" href={enquireHref}>
                 Book a Site Visit →
               </a>
             </div>
@@ -226,7 +238,7 @@ export function HomeFooter() {
         >
           WhatsApp
         </a>
-        <a className="btn small on-dark" href="#enquire">
+        <a className="btn small on-dark" href={enquireHref}>
           Enquire
         </a>
       </div>
