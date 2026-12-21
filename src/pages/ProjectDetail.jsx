@@ -311,14 +311,6 @@ export default function ProjectDetail() {
                     before booking.
                   </p>
                 )}
-                {p.sourceUrl && (
-                  <p>
-                    Official project page:{" "}
-                    <a href={p.sourceUrl} target="_blank" rel="noopener">
-                      arihantbuildcon.com
-                    </a>
-                  </p>
-                )}
               </div>
             </div>
 

@@ -54,7 +54,6 @@ export function HomeHeader() {
           <img src={SITE.logo} alt="" width="46" height="46" />
           <span className="ah-brand-text">
             <b>Arihant</b>
-            <small>Project Sales</small>
           </span>
         </Link>
         <button
