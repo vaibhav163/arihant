@@ -50,7 +50,7 @@ export function HomeHeader() {
   return (
     <header className="ah-head">
       <div className="ah-wrap ah-head-in">
-        <Link className="ah-brand" to="/" aria-label="Arihant Project Sales — home" onClick={close}>
+        <Link className="ah-brand" to="/" aria-label="Arihant  — home" onClick={close}>
           <img src={SITE.logo} alt="" width="46" height="46" />
           <span className="ah-brand-text">
             <b>Arihant</b>
