@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { SITE } from "../config.js";
 import { blogBySlug } from "../data/blogs.js";
+import { LANDINGS, landingMatches } from "../data/landingPages.js";
 import { PROJECTS, projectBySlug } from "../data/projects.js";
 import { submitLead, validName, validPhone } from "../lib/lead.js";
 import { useToast } from "./Toast.jsx";
@@ -23,6 +24,7 @@ function eligible(pathname) {
   if (pathname === "/projects") return true;
   if (/^\/projects\/[a-z0-9-]+$/.test(pathname)) return true;
   if (/^\/projects-in-[a-z-]+$/.test(pathname)) return true;
+  if (LANDINGS.some((l) => pathname === "/" + l.slug)) return true;
   if (pathname === "/blogs") return true;
   if (/^\/blogs\/[a-z0-9-]+$/.test(pathname)) return true;
   if (pathname === "/about") return true;
@@ -44,11 +46,13 @@ export default function LeadPopup() {
   const slugMatch = pathname.match(/^\/projects\/([a-z0-9-]+)$/);
   const blogMatch = pathname.match(/^\/blogs\/([a-z0-9-]+)$/);
   const blogProject = blogMatch ? (blogBySlug(blogMatch[1]) || {}).projectSlug : null;
+  const landing = LANDINGS.find((l) => pathname === "/" + l.slug);
+  const landingProject = landing ? landingMatches(landing)[0] || null : null;
   const urlProject = slugMatch
     ? projectBySlug(slugMatch[1])
     : blogProject
       ? projectBySlug(blogProject)
-      : null;
+      : landingProject;
   const selProject = projectBySlug(project) || urlProject;
   const heroImg = (selProject && selProject.hero) || (PROJECTS[0] && PROJECTS[0].hero) || "";
   const heading = selProject ? selProject.name : "Arihant Group Projects";

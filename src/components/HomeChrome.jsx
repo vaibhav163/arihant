@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { CITIES, SITE } from "../config.js";
+import { LANDINGS } from "../data/landingPages.js";
 import { PROJECTS, projectBySlug, projectsByCity, waLink } from "../data/projects.js";
 import { track } from "../lib/tracking.js";
 
@@ -8,8 +9,12 @@ import { track } from "../lib/tracking.js";
 // No unverified email/social/privacy links.
 const PROJECT_LINKS = [
   ["All Projects", "/projects"],
-  ["Residential Projects", "/projects?type=Residential"],
-  ["Commercial Projects", "/projects?type=Commercial"],
+  ["Residential Projects", "/residential-projects"],
+  ["Commercial Projects", "/commercial-projects"],
+  ["2 BHK Flats", "/2-bhk-flats"],
+  ["3 BHK Flats", "/3-bhk-flats"],
+  ["4 BHK Flats", "/4-bhk-flats"],
+  ["5 BHK Flats", "/5-bhk-flats"],
   ["Ongoing Projects", "/projects?status=Ongoing"],
   ["Completed Projects", "/projects?status=Completed"],
 ];
@@ -133,7 +138,8 @@ export function HomeFooter() {
     pathname === "/about" ||
     pathname === "/contact" ||
     (pathname.startsWith("/projects/") && !!projectBySlug(pathname.slice(10))) ||
-    CITIES.some((c) => pathname === "/projects-in-" + c.slug);
+    CITIES.some((c) => pathname === "/projects-in-" + c.slug) ||
+    LANDINGS.some((l) => pathname === "/" + l.slug);
   const enquireHref = hasForm ? "#enquire" : "/contact";
   return (
     <>
@@ -178,9 +184,12 @@ export function HomeFooter() {
             <nav aria-label="Properties by BHK">
               <h3>Properties by BHK</h3>
               <ul>
-                <li><Link to="/projects?config=2">2 BHK Flats</Link></li>
-                <li><Link to="/projects?config=3">3 BHK Flats</Link></li>
-                <li><Link to="/projects?config=4">4 BHK Flats</Link></li>
+                <li><Link to="/2-bhk-flats">2 BHK Flats</Link></li>
+                <li><Link to="/3-bhk-flats">3 BHK Flats</Link></li>
+                <li><Link to="/4-bhk-flats">4 BHK Flats</Link></li>
+                <li><Link to="/5-bhk-flats">5 BHK Flats</Link></li>
+                <li><Link to="/residential-projects">Residential Projects</Link></li>
+                <li><Link to="/commercial-projects">Commercial Projects</Link></li>
                 <li><Link to="/projects?status=Completed">Ready-to-Move Flats</Link></li>
                 <li><Link to="/projects?status=Ongoing">Under-Construction Projects</Link></li>
               </ul>

@@ -46,6 +46,10 @@ const urls = [
   { loc: BASE + "/", priority: "1.0" },
   { loc: BASE + "/projects", priority: "0.9" },
   ...CITIES.map((c) => ({ loc: `${BASE}/projects-in-${c}`, priority: "0.8" })),
+  // SEO landing pages — keep in sync with src/data/landingPages.js
+  ...["2-bhk-flats", "3-bhk-flats", "4-bhk-flats", "5-bhk-flats", "residential-projects", "commercial-projects"].map(
+    (s) => ({ loc: `${BASE}/${s}`, priority: "0.8" })
+  ),
   { loc: BASE + "/blogs", priority: "0.6" },
   // Blog slugs — keep in sync with src/data/blogs.js
   { loc: BASE + "/blogs/arihant-seasons-sector-22d-yamuna-expressway", priority: "0.6" },

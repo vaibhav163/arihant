@@ -4,6 +4,7 @@ import LeadPopup from "./components/LeadPopup.jsx";
 import { HomeFooter, HomeHeader } from "./components/HomeChrome.jsx";
 import { ToastProvider } from "./components/Toast.jsx";
 import { CITIES } from "./config.js";
+import { LANDINGS } from "./data/landingPages.js";
 import { projectBySlug } from "./data/projects.js";
 import { startPhotoSafety } from "./lib/photoSafety.js";
 import { initTracking } from "./lib/tracking.js";
@@ -12,6 +13,7 @@ import { BlogPost, Blogs } from "./pages/Blogs.jsx";
 import CityPage from "./pages/CityPage.jsx";
 import Contact from "./pages/Contact.jsx";
 import Home from "./pages/Home.jsx";
+import LandingPage from "./pages/LandingPage.jsx";
 import NotFound from "./pages/NotFound.jsx";
 import ProjectDetail from "./pages/ProjectDetail.jsx";
 import Projects from "./pages/Projects.jsx";
@@ -89,6 +91,9 @@ export default function App() {
                 path={"/projects-in-" + c.slug}
                 element={<CityPage citySlug={c.slug} />}
               />
+            ))}
+            {LANDINGS.map((l) => (
+              <Route key={l.slug} path={"/" + l.slug} element={<LandingPage landing={l} />} />
             ))}
             <Route path="/blogs" element={<Blogs />} />
             <Route path="/blogs/:slug" element={<BlogPost />} />
