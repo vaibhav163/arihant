@@ -111,7 +111,7 @@ export default function Projects() {
             All Arihant Group <em>projects</em>
           </>
         }
-        sub="Residences and commercial spaces across Greater Noida, Ghaziabad, Noida and Faridabad — every price is shared on request, straight from the channel partner desk."
+        sub="Residences and commercial spaces across Greater Noida, Ghaziabad, Noida and Faridabad — every price is shared on request, straight from our team."
         img="/images/home-new/residential.webp"
         imgAlt="Arihant Group residential projects in Delhi NCR"
       >
@@ -149,7 +149,7 @@ export default function Projects() {
       />
       <AhFeatureStrip
         items={[
-          ["Authorized Channel Partner", "Official project details, honest advice"],
+          ["project assistance team", "Official project details, honest advice"],
           ["Price on Request", "Current price list from the desk"],
           ["RERA Verified Where Published", "No guessed registration numbers"],
           ["Site Visit Assistance", "Book a visit for any project"],
