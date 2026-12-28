@@ -56,12 +56,12 @@ export const PAGE_SEO = {
     d: "Browse all 12 Arihant Group projects in Delhi NCR: residences and commercial spaces across Greater Noida, Ghaziabad, Noida and Faridabad. Galleries and RERA details. Call +91 87997 56026.",
   },
   about: {
-    t: "About Arihant Group | Authorized Channel Partner",
+    t: "About Arihant Group | Arihant Project Sales",
     d: "Arihant Group (Arihant Buildcon Pvt. Ltd.) is a Delhi NCR developer building homes and commercial spaces since 1996. Learn about the NCR portfolio and this authorized channel-partner website.",
   },
   contact: {
     t: "Enquire — Arihant Group Projects | Call +91 87997 56026",
-    d: "Enquire about any Arihant Group project: price lists, availability, site visits and booking assistance from the authorized channel partner desk. Call or WhatsApp +91 87997 56026.",
+    d: "Enquire about any Arihant Group project: price lists, availability, site visits and booking assistance from our team. Call or WhatsApp +91 87997 56026.",
   },
   notfound: {
     t: "Page Not Found (404) | Arihant Group — Authorized Channel Partner",
