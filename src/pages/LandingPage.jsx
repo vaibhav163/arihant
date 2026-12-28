@@ -142,7 +142,7 @@ function rich(text) { return String(text).split(/(\*\*[^*]+\*\*|\[[^\]]+\]\([^)]
 
       <PageHero
         eyebrow={landing.eyebrow}
-        title={landing.heading.includes(" by ") ? <>{landing.heading.split(" by ")[0]} <em>by Arihant Group</em></> : <em>{landing.heading}</em>}
+        title={landing.heading.includes(" by ") ? <>{landing.heading.split(" by ")[0]} <em>by Arihant Group</em></> : landing.heading}
         sub={landing.intro}
         img={landing.img}
         imgAlt={landing.imgAlt}
