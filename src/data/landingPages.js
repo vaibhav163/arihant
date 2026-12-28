@@ -20,7 +20,7 @@ export const LANDINGS = [
     kind: "bhk",
     bhk: 2,
     label: "2 BHK Flats",
-    heading: "2 BHK flats by Arihant Group", seoTitle: "2 BHK Flats in Greater Noida West & Ghaziabad | Arihant Project Sales", seoDescription: "Buy 2 BHK flats in Greater Noida West & Ghaziabad. Compare Arihant Group projects, request latest prices, check floor plans, resale availability and book a site visit.",
+    heading: "2 BHK Flats in Greater Noida", seoTitle: "2 BHK Flats in Greater Noida West & Ghaziabad | Arihant Project Sales", seoDescription: "Buy 2 BHK flats in Greater Noida West & Ghaziabad. Compare Arihant Group projects, request latest prices, check floor plans, resale availability and book a site visit.",
     eyebrow: "ARIHANT GROUP · 2 BHK HOMES",
     img: "/images/projects/arihant-abode/hero.webp",
     imgAlt: "Arihant Abode, Sector 10, Greater Noida West — 2 & 3 BHK homes",
