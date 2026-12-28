@@ -301,7 +301,7 @@ export function AhEnquiry({
                 onChange={(e) => setForm({ ...form, consent: e.target.checked })}
               />
               <span>
-                I agree to be contacted by the authorized channel partner desk over call, SMS,
+                I agree to be contacted by our team over call, SMS,
                 email and WhatsApp regarding Arihant Group projects.
               </span>
             </label>
@@ -485,7 +485,7 @@ export function AhLeadCard({
       <p>
         {sub ||
           (project
-            ? "Price list, availability and a visit slot for " + project.name + " — straight from the channel partner desk."
+            ? "Price list, availability and a visit slot for " + project.name + " — straight from our team."
             : "Share your details and our property expert will get in touch with you shortly.")}
       </p>
       <label>
@@ -542,7 +542,7 @@ export function AhLeadCard({
         <input type="checkbox" checked={form.consent}
           onChange={(e) => set("consent", e.target.checked)} />
         <span>
-          I agree to be contacted by the authorized channel partner desk over call, SMS,
+          I agree to be contacted by our team over call, SMS,
           email and WhatsApp regarding Arihant Group projects.
         </span>
       </label>
