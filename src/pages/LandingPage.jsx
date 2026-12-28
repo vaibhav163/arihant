@@ -28,7 +28,7 @@ import { track } from "../lib/tracking.js";
 // a zero-match category (5 BHK) says so plainly and shows the closest
 // real alternatives instead of inventing inventory.
 
-export default function LandingPage({ landing }) {
+function rich(text) { return String(text).split(/(\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\))/g).map((p, i) => { if (p.startsWith("**")) return <strong key={i}>{p.slice(2, -2)}</strong>; const m = p.match(/^\[([^\]]+)\]\(([^)]+)\)$/); if (m) return <Link key={i} to={m[2]}>{m[1]}</Link>; return p; }); } export default function LandingPage({ landing }) {
   const list = landingMatches(landing);
   const alternatives = list.length ? [] : landingAlternatives(landing);
   const shown0 = list.length ? list : alternatives;
@@ -189,7 +189,7 @@ export default function LandingPage({ landing }) {
                 {landing.label} <em>explained</em>
               </h2>
               <div className="ahp-prose">
-                <p>{landing.why}</p>
+                <p>{rich(landing.why)}</p>
                 <p>
                   This is an authorized channel-partner website, not the official Arihant Group
                   website. Prices are shared on request and RERA numbers are shown only where the
