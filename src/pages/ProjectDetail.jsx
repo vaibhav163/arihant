@@ -588,7 +588,7 @@ export default function ProjectDetail() {
               <div className="ahp-still-card" style={{ marginTop: 0 }}>
                 <h3>Still Have Questions?</h3>
                 <p>
-                  Talk to the authorized channel partner desk for the current price list,
+                  Talk to our team for the current price list,
                   availability{completed ? " (subject to resale confirmation)" : ""} and honest
                   advice on whether {p.name} fits your budget and timeline.
                 </p>
