@@ -49,16 +49,16 @@ export default function LandingPage({ landing }) {
   ];
   const others = LANDINGS.filter((l) => l.slug !== landing.slug);
 
-  const title = list.length
+  const title = landing.seoTitle || (list.length
     ? landing.heading + " (" + list.length + ") — Price on Request | Authorized Channel Partner"
-    : landing.heading + " — Current Availability | Authorized Channel Partner";
-  const description = list.length
+    : landing.heading + " — Current Availability | Authorized Channel Partner");
+  const description = landing.seoDescription || (list.length
     ? "Explore " + list.length + " Arihant Group " +
       (list.length === 1 ? landing.label.replace(/s$/, "") : landing.label).toLowerCase() +
       " in " + cities.join(", ") + ": " + list.slice(0, 3).map((p) => p.name).join(", ") +
       (list.length > 3 ? " and more" : "") + ". Price on request. Call +91 87997 56026."
     : "No Arihant Group project currently publishes a " + landing.label.replace(" Flats", "") +
-      " configuration. See the closest real alternatives and call +91 87997 56026 for current availability.";
+      " configuration. See the closest real alternatives and call +91 87997 56026 for current availability.");
 
   const faqs = [
     {
