@@ -34,7 +34,7 @@ const FAQS = [
   },
   {
     q: "Is this the official Arihant Group website?",
-    a: "No — this is an authorized channel partner website. We help you compare projects, get price lists and book site visits; bookings are completed with the developer.",
+    a: "No — this is an independent project information website. We help you compare projects, get price lists and book site visits; bookings are completed with the developer.",
   },
   {
     q: "Why is every price 'on request'?",
@@ -167,7 +167,7 @@ function RequirementsForm({ defaultProject }) {
       <label className="ah-consent">
         <input type="checkbox" checked={form.consent} onChange={(e) => set("consent", e.target.checked)} />
         <span>
-          I agree to be contacted by the authorized channel partner desk over call, SMS, email
+          I agree to be contacted by our team over call, SMS, email
           and WhatsApp regarding Arihant Group projects.
         </span>
       </label>
@@ -244,7 +244,7 @@ export default function Contact() {
           <div className="ahp-contact-split" style={{ marginTop: 0 }}>
             <div className="ahp-contact-panel">
               <h2>Contact Details</h2>
-              <p>Authorized channel partner desk for Arihant Group projects in Delhi NCR.</p>
+              <p>Project assistance for Arihant Group projects in Delhi NCR.</p>
               <ul>
                 <li>
                   <b>Call Us</b>
@@ -352,7 +352,7 @@ export default function Contact() {
               <div className="ahp-still-card" style={{ marginTop: 0 }}>
                 <h3>Speak With Our Team</h3>
                 <p>
-                  Prefer a conversation? Call or WhatsApp the channel partner desk for price
+                  Prefer a conversation? Call or WhatsApp our team for price
                   lists, availability and site visits across all {PROJECTS.length} projects.
                 </p>
                 <div className="ahp-hero-ctas" style={{ marginTop: 0 }}>
@@ -373,7 +373,7 @@ export default function Contact() {
               <div className="ahp-disclaimer-card">
                 <h3>Website Disclaimer</h3>
                 <p>
-                  This website is owned and operated by an authorized channel partner of Arihant
+                  This website is owned and operated independently of Arihant
                   Group (Arihant Buildcon Pvt. Ltd.) and is not the official website of Arihant
                   Group (arihantbuildcon.com). Project names, images and details are shown for
                   information only; please verify the latest information, availability and RERA
