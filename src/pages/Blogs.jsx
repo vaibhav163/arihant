@@ -36,7 +36,7 @@ export function Blogs() {
   return (
     <div className="ah-home">
       <Seo
-        title="Arihant Group Blog — Project Guides & Buyer Updates | Authorized Channel Partner"
+        title="Arihant Group Blog — Project Guides & Buyer Updates | Arihant Project Sales"
         description="Guides to Arihant Group projects in Greater Noida, Ghaziabad, Noida and Faridabad — locations, configurations, amenities and RERA details to check before booking."
         path="blogs"
       />
@@ -50,7 +50,7 @@ export function Blogs() {
             Arihant Group <em>Blog</em>
           </>
         }
-        sub="Project guides and buyer updates from the authorized channel partner desk — locations, configurations, amenities and the RERA details worth checking before you book."
+        sub="Project guides and buyer updates from our team — locations, configurations, amenities and the RERA details worth checking before you book."
         img={BLOGS[0] ? BLOGS[0].image : "/images/home-new/why.webp"}
         imgAlt={BLOGS[0] ? BLOGS[0].imageAlt : "Arihant Group projects"}
       >
@@ -76,7 +76,7 @@ export function Blogs() {
         items={[
           ["Project Guides", "Locations, configurations and amenities explained"],
           ["RERA Details", "What to verify before you book"],
-          ["Price on Request", "Current lists from the channel partner desk"],
+          ["Price on Request", "Current lists from our team"],
           ["Site Visit Help", "Book a visit for any project"],
         ]}
       />
@@ -115,7 +115,7 @@ export function Blogs() {
             Questions After <em>Reading?</em>
           </>
         }
-        sub="Ask the channel partner desk for the current price list, availability and a site visit for any Arihant Group project."
+        sub="Ask our team for the current price list, availability and a site visit for any Arihant Group project."
         source="blogs page enquiry"
       />
     </div>
@@ -193,7 +193,7 @@ export function BlogPost() {
             <Eyebrow left>ARIHANT GROUP BLOG</Eyebrow>
             <h1>{blog.title}</h1>
             <p className="ahp-blog-meta">
-              {blog.dateLabel} · {blog.readMins} min read · Arihant Group — Authorized Channel Partner
+              {blog.dateLabel} · {blog.readMins} min read · Arihant Group
             </p>
             {blog.blocks.map((b, i) => {
               if (b.t === "img")
@@ -229,7 +229,7 @@ export function BlogPost() {
             <div className="ahp-blog-cta">
               <p>
                 <b>Price on Request.</b> For the current price list, availability and a site visit,
-                call or WhatsApp the channel partner desk on{" "}
+                Call or WhatsApp our team on{" "}
                 <a href={"tel:+" + SITE.phoneIntl}>{SITE.phoneDisplay}</a>.
               </p>
               <div className="ahp-hero-ctas">
@@ -253,7 +253,7 @@ export function BlogPost() {
             Enquire About <em>{project ? project.name : "Arihant Group Projects"}</em>
           </>
         }
-        sub="Get the current price list, availability and a site-visit slot from the authorized channel partner desk."
+        sub="Get the current price list, availability and a site-visit slot from our team."
         defaultProject={project ? project.slug : ""}
         source="blog post enquiry"
         img={blog.image}
