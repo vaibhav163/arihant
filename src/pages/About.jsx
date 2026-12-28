@@ -98,7 +98,7 @@ export default function About() {
       />
       <AhFeatureStrip
         items={[
-          ["Authorized Channel Partner", "This website is run by the channel partner desk"],
+          ["Project Assistance", "This website is run by our team"],
           ["Official Project Details", "Configuration, status and RERA as published"],
           ["Price on Request", "No invented prices, ever"],
           ["Verify Before Booking", "State RERA portal links on every project"],
@@ -194,7 +194,7 @@ export default function About() {
           </h2>
           <div className="ahp-prose">
             <p>
-              This is an <b>authorized channel partner</b> website — it is not the official
+              This is an <b>project assistance team</b> website — it is not the official
               Arihant Group website. We help buyers compare Arihant Group projects in Delhi NCR,
               get current price lists, book site visits and complete bookings with the developer.
               Enquiries go to our desk on {SITE.phoneDisplay}; nothing on this site collects
@@ -231,13 +231,13 @@ export default function About() {
             Get in <em>Touch</em>
           </>
         }
-        sub="Ask the channel partner desk for price lists, availability and a site visit for any Arihant Group project."
+        sub="Ask our team for price lists, availability and a site visit for any Arihant Group project."
         source="about page enquiry"
       >
         <div className="ahp-disclaimer-card">
           <h3>About This Website</h3>
           <p>
-            This website is owned and operated by an authorized channel partner of Arihant Group
+            This website is owned and operated independently of Arihant Group
             (Arihant Buildcon Pvt. Ltd.) and is not the official website of Arihant Group.
             Project names, images and details are shown for information only; please verify the
             latest information, availability and RERA registration on the official project pages
