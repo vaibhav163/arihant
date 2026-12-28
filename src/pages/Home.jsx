@@ -32,7 +32,7 @@ const FAQS = [
   },
   {
     q: "How can I get the latest price and availability?",
-    a: "Prices for Arihant Group projects are shared on request. Call or WhatsApp +91 87997 56026, or send the enquiry form on this page, and our channel partner desk will share the current price list and availability.",
+    a: "Prices for Arihant Group projects are shared on request. Call or WhatsApp +91 87997 56026, or send the enquiry form on this page, and our team will share the current price list and availability.",
   },
   {
     q: "Can I schedule a site visit for an Arihant Group project?",
@@ -818,7 +818,7 @@ export default function Home() {
                   onChange={(e) => setForm({ ...form, consent: e.target.checked })}
                 />
                 <span>
-                  I agree to be contacted by the authorized channel partner desk over call, SMS,
+                  I agree to be contacted by our team over call, SMS,
                   email and WhatsApp regarding Arihant Group projects.
                 </span>
               </label>
