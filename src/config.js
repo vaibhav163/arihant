@@ -4,7 +4,7 @@ export const SITE = {
   // Live domain (confirmed by owner 2026-12-17). Re-run tools/gen-data.mjs
   // after any domain change so sitemap + canonicals stay in sync.
   url: "https://www.arihantprojectsales.com",
-  name: "Arihant Group — Authorized Channel Partner",
+  name: "Arihant Group",
   builder: "Arihant Group",
   phoneDisplay: "+91 87997 56026",
   phoneIntl: "918799756026",
