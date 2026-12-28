@@ -50,8 +50,8 @@ function rich(text) { return String(text).split(/(\*\*[^*]+\*\*|\[[^\]]+\]\([^)]
   const others = LANDINGS.filter((l) => l.slug !== landing.slug);
 
   const title = landing.seoTitle || (list.length
-    ? landing.heading + " (" + list.length + ") — Price on Request | Authorized Channel Partner"
-    : landing.heading + " — Current Availability | Authorized Channel Partner");
+    ? landing.heading + " (" + list.length + ") — Price on Request | Arihant Project Sales"
+    : landing.heading + " — Current Availability | Arihant Project Sales");
   const description = landing.seoDescription || (list.length
     ? "Explore " + list.length + " Arihant Group " +
       (list.length === 1 ? landing.label.replace(/s$/, "") : landing.label).toLowerCase() +
@@ -175,7 +175,7 @@ function rich(text) { return String(text).split(/(\*\*[^*]+\*\*|\[[^\]]+\]\([^)]
           [list.length + " Matching Project" + (list.length === 1 ? "" : "s"),
             list.length ? cities.join(" · ") : "Closest alternatives below"],
           ["Price on Request", "Current price list from the desk"],
-          ["Authorized Channel Partner", "Official details, honest advice"],
+          ["Project Assistance", "Official details, honest advice"],
           ["Site Visit Assistance", "Book a visit for any project"],
         ]}
       />
@@ -382,7 +382,7 @@ function rich(text) { return String(text).split(/(\*\*[^*]+\*\*|\[[^\]]+\]\([^)]
       <AhEnquiry
         heading={<>Enquire About <em>{landing.label}</em></>}
         sub={"Price list, availability and a site visit for Arihant Group " +
-          landing.label.toLowerCase() + " — straight from the authorized channel partner desk."}
+          landing.label.toLowerCase() + " — straight from our team."}
         defaultProject={shown0[0] ? shown0[0].slug : ""}
         source={landing.label + " landing page enquiry"}
         img={landing.img}
@@ -391,7 +391,7 @@ function rich(text) { return String(text).split(/(\*\*[^*]+\*\*|\[[^\]]+\]\([^)]
 
       <AhCtaBand
         title={"Looking for " + landing.label.toLowerCase() + " by Arihant Group?"}
-        sub="Get personalised project options, price details and site visit assistance from the authorized channel partner desk."
+        sub="Get personalised project options, price details and site visit assistance from our team."
         btnLabel="Request a Call Back →"
         to="enquire"
       />
