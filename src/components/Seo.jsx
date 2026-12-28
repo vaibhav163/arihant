@@ -48,8 +48,8 @@ export default function Seo({ title, description, path = "", image, jsonLd }) {
 // The per-page SEO values for the main (non-project) pages.
 export const PAGE_SEO = {
   home: {
-    t: "Arihant Group Projects in Greater Noida, Ghaziabad, Noida & Faridabad | Authorized Channel Partner",
-    d: "Explore 12 Arihant Group projects — Arihant One, Arihant Abode, Arihant Seasons, Arihant Ambar, Arihant Arden and more across Greater Noida, Ghaziabad, Noida and Faridabad. Call +91 87997 56026.",
+    t: "Arihant Group Projects in Delhi NCR | Arihant Project Sales",
+    d: "Buy 2, 3 & 4 BHK flats in Arihant Group projects across Greater Noida, Noida Extension, Ghaziabad & Faridabad. Get price lists, floor plans and book a site visit.",
   },
   projects: {
     t: "All Arihant Group Projects — Greater Noida, Ghaziabad, Noida & Faridabad",
