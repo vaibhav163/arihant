@@ -49,7 +49,7 @@ export default function CityPage({ citySlug }) {
   }, [city, meta]);
   if (!meta) return <NotFound />;
 
-  const title = "Arihant Projects in " + meta.name + " — Arihant Group | Authorized Channel Partner";
+  const title = "Arihant Projects in " + meta.name + " — Arihant Group | Arihant Project Sales";
   const description =
     "Explore " +
     list.length +
@@ -195,7 +195,7 @@ export default function CityPage({ citySlug }) {
         items={[
           [list.length + " Project" + (list.length === 1 ? "" : "s") + " in " + meta.name, configs.length ? configs.join(" · ") : "Details on enquiry"],
           ["Price on Request", "Current price list from the desk"],
-          ["Authorized Channel Partner", "Official details, honest advice"],
+          ["Project Assistance", "Official details, honest advice"],
           ["Site Visit Assistance", "Book a visit in " + meta.name],
         ]}
       />
@@ -411,7 +411,7 @@ export default function CityPage({ citySlug }) {
 
       <AhCtaBand
         title={"Looking for a home in " + meta.name + "?"}
-        sub="Get personalised project options, price details and site visit assistance from the authorized channel partner desk."
+        sub="Get personalised project options, price details and site visit assistance from our team."
         btnLabel="Request a Call Back →"
         to="enquire"
       />
