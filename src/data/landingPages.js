@@ -25,8 +25,8 @@ export const LANDINGS = [
     img: "/images/projects/arihant-abode/hero.webp",
     imgAlt: "Arihant Abode, Sector 10, Greater Noida West — 2 & 3 BHK homes",
     intro:
-      "Compact, practical 2 BHK homes in the Arihant Group portfolio across Greater Noida West, Indirapuram and Crossing Republik — ongoing and completed projects, every price on request.",
-    why: "A 2 BHK suits first-time buyers, small families and investors who want an Arihant Group address in Delhi NCR without paying for rooms they do not need. The projects below are the ones whose published configuration includes a 2 BHK — check each project page for its location, status and RERA details, then ask our desk for the current price list and availability.",
+      "Compact, practical 2 BHK flats in Greater Noida West and 2 BHK flats in Ghaziabad (Indirapuram and Crossing Republik) from the Arihant Group portfolio — ongoing and completed projects, every 2 BHK flat price on request.",
+    why: "**2 BHK flats** in **Greater Noida West** and **Ghaziabad** suit first-time buyers, small families and investors who want an **Arihant Group** address in Delhi NCR without paying for rooms they do not need. The projects below are the ones whose published configuration includes a 2 BHK — check each project page for its location, status and RERA details, compare **floor plans**, then ask our desk for the current **price** list, **resale flats** availability and to [book a site visit](/contact). Need more space? See [3 BHK flats](/3-bhk-flats), or browse [projects in Greater Noida](/projects-in-greater-noida) and [projects in Ghaziabad](/projects-in-ghaziabad).",
   },
   {
     slug: "3-bhk-flats",
