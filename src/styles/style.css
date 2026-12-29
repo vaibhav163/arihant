@@ -504,3 +504,20 @@
 @media (max-width:640px){ .blog-fig img{ height:240px; } }
 .blog-fig figcaption{ color:var(--muted); font-size:.88rem; margin-top:8px; text-align:center; }
 .blog-cta{ margin-top:40px; padding:24px; background:var(--surface); border:1px solid var(--line); border-top:4px solid var(--gold-bright); border-radius:var(--radius); }
+
+/* ---------- Floating Call + WhatsApp (2026-12-28 preview, Eldeco small size) ---------- */
+.float-stack{ position:fixed; right:20px; bottom:20px; z-index:90; display:flex; flex-direction:column; align-items:flex-end; gap:10px; }
+.float-btn{ display:inline-flex; align-items:center; gap:7px; padding:8px 15px 8px 11px; border-radius:100px; font-size:.85rem; font-weight:700; line-height:1; text-decoration:none; box-shadow:0 8px 22px rgba(35,10,16,.28); transition:transform .18s ease; }
+.float-btn:hover{ transform:translateY(-2px); }
+.float-btn svg{ width:20px; height:20px; flex:none; }
+.float-call{ background:#7d1226; color:#fff8ec; }
+.float-call:hover{ color:#fff8ec; }
+.float-wa{ background:#1faa55; color:#fff; }
+.float-wa:hover{ color:#fff; }
+@media (max-width:820px){
+  /* circles clear above the sticky mobile action-bar (~64px tall) */
+  .float-stack{ right:14px; bottom:78px; gap:10px; }
+  .float-btn{ width:48px; height:48px; padding:0; border-radius:50%; justify-content:center; }
+  .float-btn svg{ width:23px; height:23px; }
+  .float-btn span{ display:none; }
+}

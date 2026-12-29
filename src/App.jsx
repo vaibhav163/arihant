@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router-dom";
 import LeadPopup from "./components/LeadPopup.jsx";
+import FloatingButtons from "./components/FloatingButtons.jsx";
 import { HomeFooter, HomeHeader } from "./components/HomeChrome.jsx";
 import { ToastProvider } from "./components/Toast.jsx";
 import { CITIES } from "./config.js";
@@ -61,6 +62,7 @@ function Chrome({ children }) {
       <HomeHeader />
       {children}
       <HomeFooter />
+      <FloatingButtons />
       <LeadPopup />
     </>
   );
